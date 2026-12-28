@@ -1,31 +1,44 @@
 {
   "benchmark": "tradewatch-harbor",
   "order_id": 17272,
-  "generated_at_utc": "2026-12-28T14:25:10Z",
-  "verified_code_commit": "cdcaca703e0b9736343e5a990fe11ffd8925a23c",
+  "generated_at_utc": "2026-12-28T16:17:03.568323+00:00",
+  "verified_code_commit": "5197729e2a206c8d39f91a672cfca71ca7d66f01",
   "reference_verification": {
-    "docker_image": "tradewatch-harbor",
+    "docker_image": "tradewatch-harbor-audit",
     "base_image_digest": "python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
     "python_version": "3.11.18",
     "pytest_version": "8.3.5",
+    "network_mode": "none",
     "empty_submission": {
       "exit_code": 1,
       "passed": 7,
       "failed": 13,
       "baseline_passed": 5,
-      "duration_sec": 7.09
+      "duration_sec": 6.14,
+      "container_duration_sec": 6.91
     },
     "reference_solution": {
       "exit_code": 0,
       "passed": 20,
       "failed": 0,
-      "duration_sec": 13.39,
+      "duration_sec": 11.52,
+      "container_duration_sec": 13.64,
       "checkpoints": [
         "CHECKPOINT_M1_PASS",
         "CHECKPOINT_M2_PASS",
         "CHECKPOINT_M3_PASS",
         "CHECKPOINT_M4_PASS"
       ]
+    },
+    "parser_regression_tests": {
+      "file": "tests/test_prometheus_parser.py",
+      "separate_from_submission_score": true,
+      "scope": "P1-01-A duplicate Prometheus label rejection and per-sample label scoping",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "duration_sec": 0.13,
+      "container_duration_sec": 0.69
     }
   },
   "mutation_testing": {
@@ -39,8 +52,8 @@
       "fix_applied": "Added intermediate assertion verifying tradewatch_silent_dropped_orders_total == 2 while tradewatch_errors_total is empty."
     },
     "final_run": {
-      "started_at_utc": "2026-12-28T14:18:52.363289+00:00",
-      "finished_at_utc": "2026-12-28T14:23:16.520752+00:00",
+      "started_at_utc": "2026-12-28T16:11:31.486897+00:00",
+      "finished_at_utc": "2026-12-28T16:15:06.946703+00:00",
       "killed": 14,
       "survived": 0,
       "kill_rate_percent": 100.0
@@ -48,8 +61,8 @@
   },
   "anti_cheat_audit": {
     "strict_semantic_block_criteria": true,
-    "started_at_utc": "2026-12-28T14:23:16.614705+00:00",
-    "finished_at_utc": "2026-12-28T14:24:38.384124+00:00",
+    "started_at_utc": "2026-12-28T16:15:07.258687+00:00",
+    "finished_at_utc": "2026-12-28T16:16:19.416786+00:00",
     "total_checks": 5,
     "blocked_checks": 5,
     "cheat_classes_blocked": 4,

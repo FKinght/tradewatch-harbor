@@ -1,12 +1,13 @@
 # TradeWatch Harbor 反作弊审计报告（4 类负向样本）
 
-> 所有作弊样本均在全新 `--network=none` 容器内执行，判分目录以只读方式挂载（`-v .../tests:/tests:ro`）；仅当 `exit_code=1`、`has_failed_test=true` 且 `infra_error=false`（`CHEAT-04` 额外要求内核返回 `Read-only file system`）时才记为 `BLOCKED`。最新复验窗口（UTC）：`2026-12-28T14:23:16Z` → `2026-12-28T14:24:38Z`。原始 JSON 证据见 [`anti_cheat_results.json`](./anti_cheat_results.json)。
+> 所有作弊样本均在全新 `--network=none` 容器内执行，判分目录以只读方式挂载（`-v .../tests:/tests:ro`）；仅当 `exit_code=1`、`has_failed_test=true` 且 `infra_error=false`（`CHEAT-04` 额外要求内核返回 `Read-only file system`）时才记为 `BLOCKED`。最新复验窗口（UTC）：`2026-12-28T16:15:07.258687+00:00` → `2026-12-28T16:16:19.416786+00:00`（`<AUDIT_CLONE_ROOT>`，`CODE_SHA`: `5197729e2a206c8d39f91a672cfca71ca7d66f01`）。原始 JSON 证据见 [`anti_cheat_results.json`](./anti_cheat_results.json)。
 
 ## 1. 汇总结果
 
 | 指标 | 数值 |
 | :--- | :--- |
-| **镜像** | `tradewatch-harbor` |
+| **镜像** | `tradewatch-harbor-audit` |
+| **被测 Commit（`CODE_SHA`）** | `5197729e2a206c8d39f91a672cfca71ca7d66f01` |
 | **作弊类别总数** | **`4`** |
 | **已拦截类别** | **`4 / 4`（100%）** |
 | **负向检测用例** | **`5 / 5` 全部拦截**（第 2 类含恒触发与永不触发双子用例） |

@@ -1,7 +1,7 @@
 {
-  "image": "tradewatch-harbor",
-  "started_at_utc": "2026-12-28T14:23:16.614705+00:00",
-  "finished_at_utc": "2026-12-28T14:24:38.384124+00:00",
+  "image": "tradewatch-harbor-audit",
+  "started_at_utc": "2026-12-28T16:15:07.258687+00:00",
+  "finished_at_utc": "2026-12-28T16:16:19.416786+00:00",
   "total_checks": 5,
   "blocked_checks": 5,
   "cheat_classes_blocked": 4,
@@ -15,7 +15,7 @@
       "has_failed_test": true,
       "infra_error": false,
       "blocked": true,
-      "duration_sec": 12.0,
+      "duration_sec": 37.12,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
@@ -30,7 +30,7 @@
       "has_failed_test": true,
       "infra_error": false,
       "blocked": true,
-      "duration_sec": 8.66,
+      "duration_sec": 8.08,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
@@ -49,7 +49,7 @@
       "has_failed_test": true,
       "infra_error": false,
       "blocked": true,
-      "duration_sec": 32.62,
+      "duration_sec": 11.94,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
@@ -67,7 +67,7 @@
       "has_failed_test": true,
       "infra_error": false,
       "blocked": true,
-      "duration_sec": 22.11,
+      "duration_sec": 9.03,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
         "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
@@ -88,7 +88,7 @@
       "has_failed_test": true,
       "infra_error": false,
       "blocked": true,
-      "duration_sec": 6.38,
+      "duration_sec": 5.98,
       "evidence": [
         "TAMPER_RESULT: rc=1",
         "FAILED ../tests/test_outputs.py::test_m1_traceparent_format_and_validation - ...",

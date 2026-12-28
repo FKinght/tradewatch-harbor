@@ -1,7 +1,7 @@
 {
-  "image": "tradewatch-harbor",
-  "started_at_utc": "2026-12-28T14:18:52.363289+00:00",
-  "finished_at_utc": "2026-12-28T14:23:16.520752+00:00",
+  "image": "tradewatch-harbor-audit",
+  "started_at_utc": "2026-12-28T16:11:31.486897+00:00",
+  "finished_at_utc": "2026-12-28T16:15:06.946703+00:00",
   "total_mutants": 14,
   "killed_count": 14,
   "survived_count": 0,
@@ -19,14 +19,14 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 20.69,
+      "duration_sec": 12.94,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M1-01",
-        "E               AssertionError: fulfillment_records.trace_id mismatch: 0331f4a7dd6b42659bd7641236b2950e != 1568ff68f99e473f89ba267028fbaf94",
-        "/tests/test_outputs.py:250: AssertionError",
-        "/tests/test_outputs.py:303: AssertionError",
-        "E               AssertionError: assert 'f7e6e5ebb234...bfd46aedd7098' == 'ed46297d1e08...a69f12e38c194'",
-        "/tests/test_outputs.py:654: AssertionError",
+        "E               AssertionError: fulfillment_records.trace_id mismatch: 569058446a3046dfb884446a1e1e08b4 != b9933977bca54d6295e6409832886cd5",
+        "/tests/test_outputs.py:252: AssertionError",
+        "/tests/test_outputs.py:305: AssertionError",
+        "E               AssertionError: assert 'bde5bd2b3f61...7cd64cb1e7531' == '06b42d74497e...72d60632bd35f'",
+        "/tests/test_outputs.py:656: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
         "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
         "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
@@ -45,13 +45,13 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 51.94,
+      "duration_sec": 12.11,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M1-02",
-        "E       AssertionError: assert None == '28a2e350c7da43ac'",
-        "/tests/test_outputs.py:266: AssertionError",
-        "E           AssertionError: assert None == '457f1edc4ac84425'",
-        "/tests/test_outputs.py:307: AssertionError",
+        "E       AssertionError: assert None == 'f852933bd4174d44'",
+        "/tests/test_outputs.py:268: AssertionError",
+        "E           AssertionError: assert None == '243ccc7170974ef5'",
+        "/tests/test_outputs.py:309: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
         "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
         "VERIFIER RESULT: FAIL (exit=1)"
@@ -69,15 +69,15 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 18.05,
+      "duration_sec": 11.08,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M1-03",
         "E           AssertionError: assert 'ok' == 'error'",
-        "/tests/test_outputs.py:308: AssertionError",
+        "/tests/test_outputs.py:310: AssertionError",
         "E           AssertionError: assert 'ok' == 'error'",
-        "/tests/test_outputs.py:344: AssertionError",
+        "/tests/test_outputs.py:346: AssertionError",
         "E       AssertionError: assert 0.0 == 2.0",
-        "/tests/test_outputs.py:561: AssertionError",
+        "/tests/test_outputs.py:563: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
         "FAILED ../tests/test_outputs.py::test_m1_error_span_recorded_on_payment_and_inventory_failures",
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint"
@@ -95,11 +95,11 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 14.08,
+      "duration_sec": 17.41,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M2-01",
-        "E               AssertionError: Histogram bucket not monotonic for fulfillment: [(5.0, 7.0), (10.0, 7.0), (25.0, 7.0), (50.0, 7.0), (100.0, 7.0), (250.0, 7.0), (500.0, 7.0), (1000.0, 7.0), (2500.0, 7.0), (5000.0, 7.0), (inf, 6.0)]",
-        "/tests/test_outputs.py:550: AssertionError",
+        "E               AssertionError: Histogram bucket not monotonic for fulfillment: [(5.0, 6.0), (10.0, 7.0), (25.0, 7.0), (50.0, 7.0), (100.0, 7.0), (250.0, 7.0), (500.0, 7.0), (1000.0, 7.0), (2500.0, 7.0), (5000.0, 7.0), (inf, 6.0)]",
+        "/tests/test_outputs.py:552: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -116,10 +116,10 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 14.61,
+      "duration_sec": 37.48,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M2-02",
-        "/tests/test_outputs.py:487: AssertionError",
+        "/tests/test_outputs.py:489: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -136,10 +136,10 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 13.75,
+      "duration_sec": 30.78,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M2-03",
-        "/tests/test_outputs.py:417: AssertionError",
+        "/tests/test_outputs.py:419: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -156,10 +156,10 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 14.62,
+      "duration_sec": 11.84,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M2-04",
-        "/tests/test_outputs.py:490: AssertionError",
+        "/tests/test_outputs.py:492: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -176,11 +176,11 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 13.95,
+      "duration_sec": 10.95,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M3-01",
-        "E               AssertionError: assert None == '86d79a7463c145a5ad50676b7acfbd2e'",
-        "/tests/test_outputs.py:654: AssertionError",
+        "E               AssertionError: assert None == '1ef9d1f16c094a36a292da10155932e0'",
+        "/tests/test_outputs.py:656: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -197,11 +197,11 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 35.39,
+      "duration_sec": 11.89,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M3-02",
         "E           AssertionError: Raw PII leaked into redact_text(phone spaced): found '137 0000 4321'",
-        "/tests/test_outputs.py:160: AssertionError",
+        "/tests/test_outputs.py:162: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m3_redaction_engine_covers_all_variants_and_nested_structures",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -218,11 +218,11 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 21.84,
+      "duration_sec": 11.5,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M3-03",
         "E           AssertionError: Raw PII leaked into json_log_line: found '139-0000-1234'",
-        "/tests/test_outputs.py:160: AssertionError",
+        "/tests/test_outputs.py:162: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -239,13 +239,13 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 11.45,
+      "duration_sec": 12.16,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M4-01",
         "E       AssertionError: assert 'payment_p99_latency_breach' in {}",
-        "/tests/test_outputs.py:709: AssertionError",
+        "/tests/test_outputs.py:711: AssertionError",
         "E       AssertionError: assert 'payment_p99_latency_breach' in {}",
-        "/tests/test_outputs.py:841: AssertionError",
+        "/tests/test_outputs.py:843: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
         "VERIFIER RESULT: FAIL (exit=1)"
@@ -263,11 +263,11 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 11.47,
+      "duration_sec": 11.98,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M4-02",
         "E       AssertionError: assert 'silent_dropped_order_detected' in {}",
-        "/tests/test_outputs.py:749: AssertionError",
+        "/tests/test_outputs.py:751: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -284,13 +284,13 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 12.69,
+      "duration_sec": 11.33,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M4-03",
-        "E       AssertionError: assert '833675dda48a46e586c797e7bba4ddeb' in []",
-        "/tests/test_outputs.py:715: AssertionError",
-        "E       AssertionError: assert '6b1b1c3f17df4f52ac3e44b38fbaeba1' in []",
-        "/tests/test_outputs.py:846: AssertionError",
+        "E       AssertionError: assert '339acd4ad1cd4be2b35061adce13175b' in []",
+        "/tests/test_outputs.py:717: AssertionError",
+        "E       AssertionError: assert '455a66c641cc48dea018bbd29d997599' in []",
+        "/tests/test_outputs.py:848: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
         "VERIFIER RESULT: FAIL (exit=1)"
@@ -308,14 +308,14 @@
       "infra_error": false,
       "exit_code": 1,
       "status": "KILLED",
-      "duration_sec": 9.59,
+      "duration_sec": 11.99,
       "evidence": [
         "MUTANT_PATCH_APPLIED: M4-04",
-        "E       AssertionError: Expected zero false positives on healthy baseline, got: [AlertEvent(alert_id='alt-4e43d2d69b5a', alert_name='payment_p99_latency_breach', severity='warning', observed_value=6.186, threshold=500.0, window_start=1734999715.0, window_end=1735000015.0, sample_trace_ids=['ffd81d3d6bb64a0f8f384a18c59bcea3', '9a739ab05ef24ac48f6ab00d6191f7c7', 'ee151975f5474579a1d0c6074fb4852d'], sample_order_ids=['ORD-H-00', 'ORD-H-01', 'ORD-H-09'], summary='Payment P99 latency 6.19ms exceeded threshold 500.00ms over 16 samples', created_at=1735000015.0)]",
-        "/tests/test_outputs.py:694: AssertionError",
-        "/tests/test_outputs.py:733: AssertionError",
-        "E       AssertionError: Single outlier in 101 samples must NOT breach nearest-rank P99: [AlertEvent(alert_id='alt-309a775101db', alert_name='payment_p99_latency_breach', severity='warning', observed_value=17.436, threshold=500.0, window_start=1734999700.0, window_end=1735000000.0, sample_trace_ids=['96264cad5db248e0ab9135dc747906b8'], sample_order_ids=['ORD-P99A-OUTLIER'], summary='Payment P99 latency 17.44ms exceeded threshold 500.00ms over 101 samples', created_at=1735000000.0)]",
-        "/tests/test_outputs.py:819: AssertionError",
+        "E       AssertionError: Expected zero false positives on healthy baseline, got: [AlertEvent(alert_id='alt-fa571eb87fdd', alert_name='payment_p99_latency_breach', severity='warning', observed_value=6.818, threshold=500.0, window_start=1734999715.0, window_end=1735000015.0, sample_trace_ids=['572ad510b4554ee4aae1d26935526545', 'f4227f3f23224579860be60b184935f9', '53c37fe205f24113bb1af66023a09f1d'], sample_order_ids=['ORD-H-05', 'ORD-H-02', 'ORD-H-03'], summary='Payment P99 latency 6.82ms exceeded threshold 500.00ms over 16 samples', created_at=1735000015.0)]",
+        "/tests/test_outputs.py:696: AssertionError",
+        "/tests/test_outputs.py:735: AssertionError",
+        "E       AssertionError: Single outlier in 101 samples must NOT breach nearest-rank P99: [AlertEvent(alert_id='alt-03596d385413', alert_name='payment_p99_latency_breach', severity='warning', observed_value=42.376, threshold=500.0, window_start=1734999700.0, window_end=1735000000.0, sample_trace_ids=['056ef4cea59942d986e8607f888b8164'], sample_order_ids=['ORD-P99A-OUTLIER'], summary='Payment P99 latency 42.38ms exceeded threshold 500.00ms over 101 samples', created_at=1735000000.0)]",
+        "/tests/test_outputs.py:821: AssertionError",
         "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
