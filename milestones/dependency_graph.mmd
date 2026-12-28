@@ -1,0 +1,9 @@
+flowchart TD
+    V1["v1 Baseline (4-Hop Trade Pipeline)"] --> M1["M1: Trace Propagation & Span Tree (trace_ctx + pipeline)"]
+    M1 --> M2["M2: Prometheus RED & Business Metrics (prom_metrics)"]
+    M1 --> M3["M3: Zero-PII Structured JSON Logs (redacted_log)"]
+    M3 -->|"Scrubbed span attributes & error_message"| M1
+    M2 --> M4["M4: Sliding-Window SLO Alerting (slo_rules)"]
+    M3 -->|"Redacted alert summaries & evidence logs"| M4
+    M1 -->|"Real sample_trace_ids root-cause binding"| M4
+    M4 --> VER["Verifier (tests/test_outputs.py + 14 Mutants + 4 Anti-Cheat)"]

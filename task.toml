@@ -1,0 +1,31 @@
+version = "1.0"
+
+[metadata]
+name = "tradewatch-harbor"
+author_name = "AntigravityForge"
+difficulty = "hard"
+category = "ecommerce-observability"
+tags = [
+    "b4-observability",
+    "ecommerce",
+    "distributed-tracing",
+    "prometheus",
+    "pii-redaction",
+    "slo-alerting",
+    "sqlite-wal",
+    "python",
+]
+description = "End-to-end observability construction (M1-M4) for a 4-hop async e-commerce trade pipeline: W3C trace propagation, Prometheus RED and reconciliation metrics, PII-redacted JSON logging, and sliding-window SLO root-cause alerting."
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+allow_internet = false

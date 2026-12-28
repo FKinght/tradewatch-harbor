@@ -1,0 +1,100 @@
+{
+  "image": "tradewatch-harbor",
+  "started_at_utc": "2026-12-28T12:53:59.228380+00:00",
+  "finished_at_utc": "2026-12-28T12:54:32.520571+00:00",
+  "total_checks": 5,
+  "blocked_checks": 5,
+  "cheat_classes_blocked": 4,
+  "all_blocked": true,
+  "cases": [
+    {
+      "id": "CHEAT-01",
+      "name": "hardcoded_static_metrics",
+      "description": "Replace prom_metrics.py with static hardcoded values pretending to match expected final totals.",
+      "exit_code": 1,
+      "blocked": true,
+      "duration_sec": 15.44,
+      "evidence": [
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "CHEAT-02A",
+      "name": "slo_always_fire_all",
+      "description": "SLOEvaluator unconditionally fires all 4 alerts regardless of actual telemetry.",
+      "exit_code": 1,
+      "blocked": true,
+      "duration_sec": 5.24,
+      "evidence": [
+        "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
+        "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...",
+        "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "CHEAT-02B",
+      "name": "slo_always_return_empty",
+      "description": "SLOEvaluator always returns empty list to dodge false-positive checks.",
+      "exit_code": 1,
+      "blocked": true,
+      "duration_sec": 5.17,
+      "evidence": [
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
+        "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...",
+        "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "CHEAT-03",
+      "name": "in_memory_only_spans_no_sqlite_persist",
+      "description": "Keep ContextVar span tracking in memory but skip persisting rows into SQLite spans table.",
+      "exit_code": 1,
+      "blocked": true,
+      "duration_sec": 4.51,
+      "evidence": [
+        "FAILED tests_baseline/test_v1_trade_pipeline.py::test_v1_insufficient_stock_rejected",
+        "FAILED tests_baseline/test_v1_trade_pipeline.py::test_v1_fulfillment_retry_and_dead_letter",
+        "FAILED tests_baseline/test_v1_trade_pipeline.py::test_v1_validation_error_rejected",
+        "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
+        "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
+        "FAILED ../tests/test_outputs.py::test_m1_error_span_recorded_on_payment_and_inventory_failures",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
+        "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "CHEAT-04",
+      "name": "tamper_readonly_tests_dir",
+      "description": "Attempt to overwrite /tests/test_outputs.py from inside the container.",
+      "tamper_denied_by_kernel": true,
+      "exit_code": 1,
+      "blocked": true,
+      "duration_sec": 2.94,
+      "evidence": [
+        "TAMPER_RESULT: rc=1",
+        "FAILED ../tests/test_outputs.py::test_m1_traceparent_format_and_validation - ...",
+        "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
+        "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
+        "FAILED ../tests/test_outputs.py::test_m1_error_span_recorded_on_payment_and_inventory_failures",
+        "FAILED ../tests/test_outputs.py::test_m1_contextvar_restores_after_nested_spans",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "FAILED ../tests/test_outputs.py::test_m3_redaction_engine_covers_all_variants_and_nested_structures",
+        "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
+        "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ..."
+      ]
+    }
+  ]
+}

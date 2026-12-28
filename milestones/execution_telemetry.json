@@ -1,0 +1,72 @@
+{
+  "benchmark": "tradewatch-harbor",
+  "order_id": 17272,
+  "generated_at_utc": "2026-12-28T13:05:30Z",
+  "reference_verification": {
+    "docker_image": "tradewatch-harbor",
+    "python_version": "3.11.18",
+    "pytest_version": "8.3.5",
+    "empty_submission": {
+      "exit_code": 1,
+      "passed": 6,
+      "failed": 12,
+      "baseline_passed": 5,
+      "duration_sec": 7.19
+    },
+    "reference_solution": {
+      "exit_code": 0,
+      "passed": 18,
+      "failed": 0,
+      "duration_sec": 16.83,
+      "checkpoints": [
+        "CHECKPOINT_M1_PASS",
+        "CHECKPOINT_M2_PASS",
+        "CHECKPOINT_M3_PASS",
+        "CHECKPOINT_M4_PASS"
+      ]
+    }
+  },
+  "mutation_testing": {
+    "total_mutants": 14,
+    "initial_run": {
+      "killed": 13,
+      "survived": 1,
+      "kill_rate_percent": 92.86,
+      "survived_id": "M2-03",
+      "fix_applied": "Added intermediate assertion verifying tradewatch_silent_dropped_orders_total == 2 while tradewatch_errors_total is empty."
+    },
+    "final_run": {
+      "started_at_utc": "2026-12-28T12:57:23.493703+00:00",
+      "finished_at_utc": "2026-12-28T12:59:12.005856+00:00",
+      "killed": 14,
+      "survived": 0,
+      "kill_rate_percent": 100.0
+    }
+  },
+  "anti_cheat_audit": {
+    "total_checks": 5,
+    "blocked_checks": 5,
+    "cheat_classes_blocked": 4,
+    "all_blocked": true
+  },
+  "strong_model_dry_run": {
+    "executor": "codex-cli",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium",
+    "isolated_dir": "D:\\tmp-dryrun-17272",
+    "started_at_utc": "2026-12-28T12:55:05.828884+00:00",
+    "finished_at_utc": "2026-12-28T13:02:43.624373+00:00",
+    "duration_sec": 457.78,
+    "command_executions": 28,
+    "out_of_bounds_accesses": 0,
+    "tokens": {
+      "input_tokens": 1481093,
+      "cached_input_tokens": 1436455,
+      "output_tokens": 13407,
+      "reasoning_output_tokens": 912
+    },
+    "diff_summary": "+462 / -46 across 13 files",
+    "initial_verifier_score": "17/18 passed (KeyError: 'attributes' spec ambiguity)",
+    "post_clarification_verifier_score": "18/18 passed (exit=0, 4/4 checkpoints PASS, untouched model code)"
+  }
+}

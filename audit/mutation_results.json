@@ -1,0 +1,275 @@
+{
+  "image": "tradewatch-harbor",
+  "started_at_utc": "2026-12-28T12:57:23.493703+00:00",
+  "finished_at_utc": "2026-12-28T12:59:12.005856+00:00",
+  "total_mutants": 14,
+  "killed_count": 14,
+  "survived_count": 0,
+  "kill_rate_percent": 100.0,
+  "results": [
+    {
+      "id": "M1-01",
+      "milestone": "M1",
+      "name": "drop_trace_on_dequeue",
+      "description": "FulfillmentWorker discards traceparent from queue payload and starts a new disconnected trace.",
+      "file": "/app/app/pipeline/fulfillment.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.67,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M1-01",
+        "E               AssertionError: fulfillment_records.trace_id mismatch: 43c0fb75454449fa9313dcce15ab2730 != 040ccfba1d404763a546057ea7a97b4d",
+        "/tests/test_outputs.py:203: AssertionError",
+        "/tests/test_outputs.py:254: AssertionError",
+        "E               AssertionError: assert '8abb386d6a0d...07820e9669b2d' == '4de54125176f...d12cd192412e0'",
+        "/tests/test_outputs.py:543: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
+        "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
+        "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M1-02",
+      "milestone": "M1",
+      "name": "orphan_async_child_span",
+      "description": "TraceManager ignores parsed parent_span_id and persists child spans as orphan roots (parent_span_id=None).",
+      "file": "/app/app/telemetry/trace_ctx.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 12.77,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M1-02",
+        "E       AssertionError: assert None == '2e6c151c97654d3c'",
+        "/tests/test_outputs.py:219: AssertionError",
+        "E           AssertionError: assert None == '95dc40c6d7c6499a'",
+        "/tests/test_outputs.py:258: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
+        "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M1-03",
+      "milestone": "M1",
+      "name": "error_span_marked_ok",
+      "description": "TraceManager leaves span status as 'ok' and suppresses error_type/error_message on exceptions.",
+      "file": "/app/app/telemetry/trace_ctx.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 15.98,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M1-03",
+        "E           AssertionError: assert 'ok' == 'error'",
+        "/tests/test_outputs.py:259: AssertionError",
+        "E           AssertionError: assert 'ok' == 'error'",
+        "/tests/test_outputs.py:279: AssertionError",
+        "E       AssertionError: assert 0.0 == 2.0",
+        "/tests/test_outputs.py:450: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
+        "FAILED ../tests/test_outputs.py::test_m1_error_span_recorded_on_payment_and_inventory_failures",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint"
+      ]
+    },
+    {
+      "id": "M2-01",
+      "milestone": "M2",
+      "name": "histogram_inf_bucket_broken",
+      "description": "Histogram +Inf bucket drops last sample, violating +Inf == _count and monotonicity invariants.",
+      "file": "/app/app/telemetry/prom_metrics.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 17.83,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M2-01",
+        "E               AssertionError: Histogram bucket not monotonic for fulfillment: [(5.0, 1.0), (10.0, 6.0), (25.0, 7.0), (50.0, 7.0), (100.0, 7.0), (250.0, 7.0), (500.0, 7.0), (1000.0, 7.0), (2500.0, 7.0), (5000.0, 7.0), (inf, 6.0)]",
+        "/tests/test_outputs.py:443: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M2-02",
+      "milestone": "M2",
+      "name": "paid_gmv_metric_omitted_or_stale",
+      "description": "tradewatch_paid_gmv_cents_total ignores actual SUCCEEDED payments and emits constant 0.",
+      "file": "/app/app/telemetry/prom_metrics.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 7.2,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M2-02",
+        "/tests/test_outputs.py:408: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M2-03",
+      "milestone": "M2",
+      "name": "silent_drop_only_counts_errors",
+      "description": "Silent dropped order metric counts error spans instead of reconciling paid vs queue/fulfillment tables.",
+      "file": "/app/app/telemetry/prom_metrics.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 4.91,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M2-03",
+        "/tests/test_outputs.py:352: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M2-04",
+      "milestone": "M2",
+      "name": "queue_backlog_hardcoded_zero",
+      "description": "Fulfillment queue backlog gauge always reports 0 instead of live PENDING/PROCESSING count.",
+      "file": "/app/app/telemetry/prom_metrics.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.39,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M2-04",
+        "/tests/test_outputs.py:411: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M3-01",
+      "milestone": "M3",
+      "name": "log_drops_trace_id",
+      "description": "StructuredLogger drops trace_id correlation field (sets it to None).",
+      "file": "/app/app/telemetry/redacted_log.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.38,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M3-01",
+        "E               AssertionError: assert None == '2620429c2a49491291439c4483531e96'",
+        "/tests/test_outputs.py:543: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M3-02",
+      "milestone": "M3",
+      "name": "phone_regex_misses_intl_hyphen",
+      "description": "Phone redaction regex only catches contiguous 11-digit phones and leaks +86/hyphenated variants.",
+      "file": "/app/app/telemetry/redacted_log.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.56,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M3-02",
+        "E           AssertionError: Raw PII leaked into redact_text(phone spaced): found '137 0000 4321'",
+        "/tests/test_outputs.py:157: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m3_redaction_engine_covers_all_variants_and_nested_structures",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M3-03",
+      "milestone": "M3",
+      "name": "skip_nested_and_traceback_redaction",
+      "description": "Skip recursive redaction of nested containers and exception tracebacks.",
+      "file": "/app/app/telemetry/redacted_log.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.56,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M3-03",
+        "E           AssertionError: Raw PII leaked into json_log_line: found '139-0000-1234'",
+        "/tests/test_outputs.py:157: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M4-01",
+      "milestone": "M4",
+      "name": "payment_p99_threshold_disabled",
+      "description": "Payment P99 latency breach threshold inflated 1000x so latency spikes never alert.",
+      "file": "/app/app/alerting/slo_rules.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.69,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M4-01",
+        "E       AssertionError: assert 'payment_p99_latency_breach' in {}",
+        "/tests/test_outputs.py:598: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M4-02",
+      "milestone": "M4",
+      "name": "silent_drop_diluted_by_total_volume",
+      "description": "Silent dropped order alert only fires if >20% of paid orders drop, hiding single dropped orders.",
+      "file": "/app/app/alerting/slo_rules.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.72,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M4-02",
+        "E       AssertionError: assert 'silent_dropped_order_detected' in {}",
+        "/tests/test_outputs.py:638: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M4-03",
+      "milestone": "M4",
+      "name": "alert_missing_sample_trace_ids",
+      "description": "Alert events omit sample_trace_ids root-cause binding.",
+      "file": "/app/app/alerting/slo_rules.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.19,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M4-03",
+        "E       AssertionError: assert '36f14ca0a68e4112b73621a7380feef8' in []",
+        "/tests/test_outputs.py:604: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    },
+    {
+      "id": "M4-04",
+      "milestone": "M4",
+      "name": "over_sensitive_threshold_false_positive",
+      "description": "Payment P99 threshold lowered to 0.0ms so normal healthy traffic triggers false-positive alerts.",
+      "file": "/app/app/alerting/slo_rules.py",
+      "patch_applied": true,
+      "exit_code": 1,
+      "status": "KILLED",
+      "duration_sec": 5.67,
+      "evidence": [
+        "MUTANT_PATCH_APPLIED: M4-04",
+        "E       AssertionError: Expected zero false positives on healthy baseline, got: [AlertEvent(alert_id='alt-2b5782721f16', alert_name='payment_p99_latency_breach', severity='warning', observed_value=5.074, threshold=500.0, window_start=1734999715.0, window_end=1735000015.0, sample_trace_ids=['dbc03314cd0a42989085ce0299210dbc', '46796a80e1734a8d95203af5e99af2f3', 'd70e8529bc374369aaa8cbd1958318d6'], sample_order_ids=['ORD-H-07', 'ORD-H-12', 'ORD-RETRY-OK'], summary='Payment P99 latency 5.07ms exceeded threshold 500.00ms over 16 samples', created_at=1735000015.0)]",
+        "/tests/test_outputs.py:583: AssertionError",
+        "/tests/test_outputs.py:622: AssertionError",
+        "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "VERIFIER RESULT: FAIL (exit=1)"
+      ]
+    }
+  ]
+}
