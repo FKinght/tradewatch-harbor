@@ -1,25 +1,25 @@
 # TradeWatch Harbor 空白克隆 5 步复验报告
 
 - **复验目录**：`D:\tmp-verify-17272`（完全独立的 `git clone`，不含工作区缓存或本机用户名路径）
-- **被测 Commit SHA**：`7fc3deb9f6a7fc763b972b777b2dde5f751f48b5`
-- **说明（commit 对应关系）**：本报告由上述被测提交 `7fc3deb9f6a7fc763b972b777b2dde5f751f48b5` 的全新空白克隆实测生成；其后若存在收尾提交，仅更新审计报告/遥测 JSON/README 文档，业务代码、`instruction.md`、`solution/`、`tests/` 与 `Dockerfile` 均零变动。
+- **被测 Commit SHA**：`cdcaca703e0b9736343e5a990fe11ffd8925a23c`
+- **说明（commit 对应关系）**：本报告由上述被测提交 `cdcaca703e0b9736343e5a990fe11ffd8925a23c` 的全新空白克隆实测生成；其后若存在收尾提交，仅更新审计报告/遥测 JSON/README 文档，业务代码、`instruction.md`、`solution/`、`tests/` 与 `Dockerfile` 均零变动。
 - **Docker Engine**：`29.10.2 linux`
-- **开始时间（UTC）**：`2026-12-28T14:02:27.430479+00:00`
-- **结束时间（UTC）**：`2026-12-28T14:08:33.010609+00:00`
+- **开始时间（UTC）**：`2026-12-28T14:18:23.938605+00:00`
+- **结束时间（UTC）**：`2026-12-28T14:24:38.389648+00:00`
 
 ## 汇总状态
 
 | 步骤 | 期望退出码 | 实测退出码 | 耗时 | 判定 |
 | :--- | :--- | ---: | ---: | :--- |
-| Step 1: Docker Build (`docker build -t tradewatch-harbor ./environment`) | `0` | `0` | `19.97s` | **PASS** |
-| Step 2: Empty Submission Verification (expect exit != 0) | `non-zero` | `1` | `30.88s` | **PASS** |
-| Step 3: Reference Solution + M1-M4 Checkpoints (expect exit == 0) | `0` | `0` | `25.59s` | **PASS** |
-| Step 4: 14-Mutant Semantic Mutation Suite (expect exit == 0, >= 90%) | `0` | `0` | `240.72s` | **PASS** |
-| Step 5: 4-Class Anti-Cheat Audit (expect exit == 0, 4/4 blocked) | `0` | `0` | `48.41s` | **PASS** |
+| Step 1: Docker Build (`docker build -t tradewatch-harbor ./environment`) | `0` | `0` | `4.53s` | **PASS** |
+| Step 2: Empty Submission Verification (expect exit != 0) | `non-zero` | `1` | `8.19s` | **PASS** |
+| Step 3: Reference Solution + M1-M4 Checkpoints (expect exit == 0) | `0` | `0` | `15.61s` | **PASS** |
+| Step 4: 14-Mutant Semantic Mutation Suite (expect exit == 0, >= 90%) | `0` | `0` | `264.25s` | **PASS** |
+| Step 5: 4-Class Anti-Cheat Audit (expect exit == 0, 4/4 blocked) | `0` | `0` | `81.86s` | **PASS** |
 
 ## Step 1: Docker Build (`docker build -t tradewatch-harbor ./environment`)
 
-- **退出码**：`0`（耗时 `19.97s`）
+- **退出码**：`0`（耗时 `4.53s`）
 
 ```text
 #0 building with "desktop-linux" instance using docker driver
@@ -29,65 +29,47 @@
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
-#2 DONE 6.1s
+#2 DONE 3.3s
 
 #3 [internal] load .dockerignore
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [1/5] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
-#4 resolve docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d 0.0s done
+#4 [internal] load build context
+#4 transferring context: 46.32kB 0.0s done
 #4 DONE 0.0s
 
-#5 [internal] load build context
-#5 transferring context: 46.32kB 0.0s done
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+#5 resolve docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d 0.0s done
 #5 DONE 0.0s
 
-#6 [2/5] WORKDIR /app
+#6 [3/5] COPY requirements.txt /tmp/requirements.txt
 #6 CACHED
 
-#7 [3/5] COPY requirements.txt /tmp/requirements.txt
-#7 DONE 0.0s
+#7 [4/5] RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
+#7 CACHED
 
-#8 [4/5] RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
-#8 3.483 Collecting pytest==8.3.5 (from -r /tmp/requirements.txt (line 1))
-#8 5.584   Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
-#8 5.734 Collecting iniconfig==2.3.1 (from -r /tmp/requirements.txt (line 2))
-#8 5.917   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
-#8 5.921 Requirement already satisfied: packaging==26.4 in /usr/local/lib/python3.11/site-packages (from -r /tmp/requirements.txt (line 3)) (26.4)
-#8 6.105 Collecting pluggy==1.7.0 (from -r /tmp/requirements.txt (line 4))
-#8 6.384   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
-#8 6.620 Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
-#8 7.815    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.6/343.6 kB 279.7 kB/s eta 0:00:00
-#8 8.043 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
-#8 8.308 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
-#8 9.399 Installing collected packages: pluggy, iniconfig, pytest
-#8 9.604 Successfully installed iniconfig-2.3.1 pluggy-1.7.0 pytest-8.3.5
-#8 9.604 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
-#8 11.37 
-#8 11.37 [notice] A new release of pip is available: 24.0 -> 26.3.1
-#8 11.37 [notice] To update, run: pip install --upgrade pip
-#8 DONE 11.5s
+#8 [2/5] WORKDIR /app
+#8 CACHED
 
 #9 [5/5] COPY app/ /app/
-#9 DONE 0.2s
+#9 CACHED
 
 #10 exporting to image
-#10 exporting layers
-#10 exporting layers 0.5s done
-#10 exporting manifest sha256:b46103a30225517ff5fc57d7a7a8ed93b31b60567618e3acf4ca2cebcc12fde0 0.0s done
-#10 exporting config sha256:93f68b79582f7d7f4c2f2749c515403fa22e4cd4896d6f946c231fe537439750 0.0s done
-#10 exporting attestation manifest sha256:6044a88b8694cd6cb8f89feced8a15398758a5ac79c62c3160989a81b8d13f81
-#10 exporting attestation manifest sha256:6044a88b8694cd6cb8f89feced8a15398758a5ac79c62c3160989a81b8d13f81 0.0s done
-#10 exporting manifest list sha256:48af7b2edc42fdacffed3ae2b1ea7128c959fa34df7e4cab3e722ac2d1b309d9 0.0s done
+#10 exporting layers done
+#10 exporting manifest sha256:b46103a30225517ff5fc57d7a7a8ed93b31b60567618e3acf4ca2cebcc12fde0 done
+#10 exporting config sha256:93f68b79582f7d7f4c2f2749c515403fa22e4cd4896d6f946c231fe537439750 done
+#10 exporting attestation manifest sha256:d0703fc0b33cfee0e6df3700a2caf62997a04e4e60c826e4d3b850ba469576bd 0.0s done
+#10 exporting manifest list sha256:66cb3aef5ccd6dd37ac310a2e6efc370399b94c42579571f4f2384d4bbfd561d 0.0s done
+#10 naming to docker.io/library/tradewatch-harbor:latest
 #10 naming to docker.io/library/tradewatch-harbor:latest done
-#10 unpacking to docker.io/library/tradewatch-harbor:latest 0.1s done
-#10 DONE 0.9s
+#10 unpacking to docker.io/library/tradewatch-harbor:latest done
+#10 DONE 0.1s
 ```
 
 ## Step 2: Empty Submission Verification (expect exit != 0)
 
-- **退出码**：`1`（耗时 `30.88s`）
+- **退出码**：`1`（耗时 `8.19s`）
 
 ```text
 ============================================================
@@ -154,9 +136,9 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_four_hop_async_trace_
         assert res.status == "FULFILLED"
 >       assert res.trace_id is not None and _HEX32_RE.match(res.trace_id)
 E       AssertionError: assert (None is not None)
-E        +  where None = PipelineResult(order_id='ORD-M1-001', status='FULFILLED', amount_cents=12500, trace_id=None, payment_id='pay-1bb64f07c9ea', reservation_id='res-ae3b9eddabc6', task_id='task-44146cc24263', fulfillment_id='ful-d0ce48a86e31', dropped=False).trace_id
+E        +  where None = PipelineResult(order_id='ORD-M1-001', status='FULFILLED', amount_cents=12500, trace_id=None, payment_id='pay-1bb5b9c6e432', reservation_id='res-9bee77a90e92', task_id='task-b9dc37945812', fulfillment_id='ful-dcbd08287eef', dropped=False).trace_id
 
-/tests/test_outputs.py:217: AssertionError
+/tests/test_outputs.py:225: AssertionError
 _______________ test_m1_retry_and_dlq_preserve_trace_continuity ________________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_retry_and_dlq_preserve0')
@@ -183,7 +165,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_retry_and_dlq_preserv
 >       assert tree["root"] is not None
 E       assert None is not None
 
-/tests/test_outputs.py:292: AssertionError
+/tests/test_outputs.py:300: AssertionError
 ________ test_m1_error_span_recorded_on_payment_and_inventory_failures _________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_error_span_recorded_on0')
@@ -203,7 +185,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_error_span_recorded_o
 >           assert pay_row is not None
 E           assert None is not None
 
-/tests/test_outputs.py:335: AssertionError
+/tests/test_outputs.py:343: AssertionError
 ________________ test_m1_contextvar_restores_after_nested_spans ________________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_contextvar_restores_af0')
@@ -217,7 +199,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m1_contextvar_restores_a
 >           assert get_current_context()["span_id"] == s1["span_id"]
 E           TypeError: 'NoneType' object is not subscriptable
 
-/tests/test_outputs.py:366: TypeError
+/tests/test_outputs.py:374: TypeError
 _____ test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint ______
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m2_prometheus_metrics_dyn0')
@@ -230,7 +212,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m2_prometheus_metrics_dy
 >       assert types0["tradewatch_paid_gmv_cents_total"] == "counter"
 E       KeyError: 'tradewatch_paid_gmv_cents_total'
 
-/tests/test_outputs.py:385: KeyError
+/tests/test_outputs.py:393: KeyError
 ______ test_m3_redaction_engine_covers_all_variants_and_nested_structures ______
 
     def test_m3_redaction_engine_covers_all_variants_and_nested_structures():
@@ -253,7 +235,7 @@ ______ test_m3_redaction_engine_covers_all_variants_and_nested_structures ______
             red = redact_text(s)
 >           _assert_no_raw_pii(red, label=f"redact_text({s[:12]})")
 
-/tests/test_outputs.py:574: 
+/tests/test_outputs.py:592: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'phone plain 13800000001', label = 'redact_text(phone plain )'
@@ -320,7 +302,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m3_structured_json_logs_
 E       AssertionError: assert 1 >= 5
 E        +  where 1 = len(['[ERROR] payment: exception path'])
 
-/tests/test_outputs.py:625: AssertionError
+/tests/test_outputs.py:643: AssertionError
 _____________ test_m4_payment_p99_latency_breach_and_window_expiry _____________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_payment_p99_latency_br0')
@@ -340,7 +322,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_payment_p99_latency_b
 >       assert "payment_p99_latency_breach" in by_name
 E       AssertionError: assert 'payment_p99_latency_breach' in {}
 
-/tests/test_outputs.py:691: AssertionError
+/tests/test_outputs.py:709: AssertionError
 __________ test_m4_single_silent_drop_not_diluted_by_healthy_traffic ___________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_single_silent_drop_not0')
@@ -361,7 +343,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_single_silent_drop_no
 >       assert "silent_dropped_order_detected" in by_name
 E       AssertionError: assert 'silent_dropped_order_detected' in {}
 
-/tests/test_outputs.py:731: AssertionError
+/tests/test_outputs.py:749: AssertionError
 __________________ test_m4_fulfillment_backlog_surge_and_dlq ___________________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_fulfillment_backlog_su0')
@@ -383,7 +365,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_fulfillment_backlog_s
 >       assert "fulfillment_queue_backlog_surge" in by_name
 E       AssertionError: assert 'fulfillment_queue_backlog_surge' in {}
 
-/tests/test_outputs.py:758: AssertionError
+/tests/test_outputs.py:776: AssertionError
 __________________ test_m4_payment_p99_distinguished_from_max __________________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_payment_p99_distinguis0')
@@ -428,7 +410,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_payment_p99_distingui
 >       assert "payment_p99_latency_breach" in by_name
 E       AssertionError: assert 'payment_p99_latency_breach' in {}
 
-/tests/test_outputs.py:823: AssertionError
+/tests/test_outputs.py:841: AssertionError
 ______________ test_m4_inventory_oversell_detected_with_evidence _______________
 
 tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_inventory_oversell_det0')
@@ -446,7 +428,7 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_m4_inventory_oversell_de
 >       assert "inventory_oversell_detected" in by_name
 E       AssertionError: assert 'inventory_oversell_detected' in {}
 
-/tests/test_outputs.py:841: AssertionError
+/tests/test_outputs.py:859: AssertionError
 =========================== short test summary info ============================
 FAILED ../tests/test_outputs.py::test_m1_traceparent_format_and_validation - ...
 FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect
@@ -461,7 +443,7 @@ FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healt
 FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...
 FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max
 FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence
-======================== 13 failed, 7 passed in 29.88s =========================
+========================= 13 failed, 7 passed in 7.09s =========================
 ============================================================
 VERIFIER RESULT: FAIL (exit=1)
 ============================================================
@@ -469,7 +451,7 @@ VERIFIER RESULT: FAIL (exit=1)
 
 ## Step 3: Reference Solution + M1-M4 Checkpoints (expect exit == 0)
 
-- **退出码**：`0`（耗时 `25.59s`）
+- **退出码**：`0`（耗时 `15.61s`）
 
 ```text
 [solve.sh] Applying TradeWatch M1-M4 reference implementation...
@@ -504,7 +486,7 @@ tests_baseline/test_v1_trade_pipeline.py::test_v1_validation_error_rejected PASS
 ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max PASSED [ 95%]
 ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence PASSED [100%]
 
-============================= 20 passed in 23.14s ==============================
+============================= 20 passed in 13.39s ==============================
 ============================================================
 VERIFIER RESULT: PASS (exit=0)
 ============================================================
@@ -516,36 +498,36 @@ CHECKPOINT_M4_PASS
 
 ## Step 4: 14-Mutant Semantic Mutation Suite (expect exit == 0, >= 90%)
 
-- **退出码**：`0`（耗时 `240.72s`）
+- **退出码**：`0`（耗时 `264.25s`）
 
 ```text
 Running 14 semantic mutants against image 'tradewatch-harbor'...
-[01/14] M1-01 drop_trace_on_dequeue: KILLED (exit=1, 13.02s)
-[02/14] M1-02 orphan_async_child_span: KILLED (exit=1, 14.22s)
-[03/14] M1-03 error_span_marked_ok: KILLED (exit=1, 13.47s)
-[04/14] M2-01 histogram_inf_bucket_broken: KILLED (exit=1, 11.55s)
-[05/14] M2-02 paid_gmv_metric_omitted_or_stale: KILLED (exit=1, 31.25s)
-[06/14] M2-03 silent_drop_only_counts_errors: KILLED (exit=1, 26.11s)
-[07/14] M2-04 queue_backlog_hardcoded_zero: KILLED (exit=1, 11.94s)
-[08/14] M3-01 log_drops_trace_id: KILLED (exit=1, 11.64s)
-[09/14] M3-02 phone_regex_misses_intl_hyphen: KILLED (exit=1, 12.3s)
-[10/14] M3-03 skip_nested_and_traceback_redaction: KILLED (exit=1, 11.97s)
-[11/14] M4-01 payment_p99_threshold_disabled: KILLED (exit=1, 12.2s)
-[12/14] M4-02 silent_drop_diluted_by_total_volume: KILLED (exit=1, 19.31s)
-[13/14] M4-03 alert_missing_sample_trace_ids: KILLED (exit=1, 41.92s)
-[14/14] M4-04 over_sensitive_threshold_false_positive: KILLED (exit=1, 9.7s)
+[01/14] M1-01 drop_trace_on_dequeue: KILLED (exit=1, 20.69s)
+[02/14] M1-02 orphan_async_child_span: KILLED (exit=1, 51.94s)
+[03/14] M1-03 error_span_marked_ok: KILLED (exit=1, 18.05s)
+[04/14] M2-01 histogram_inf_bucket_broken: KILLED (exit=1, 14.08s)
+[05/14] M2-02 paid_gmv_metric_omitted_or_stale: KILLED (exit=1, 14.61s)
+[06/14] M2-03 silent_drop_only_counts_errors: KILLED (exit=1, 13.75s)
+[07/14] M2-04 queue_backlog_hardcoded_zero: KILLED (exit=1, 14.62s)
+[08/14] M3-01 log_drops_trace_id: KILLED (exit=1, 13.95s)
+[09/14] M3-02 phone_regex_misses_intl_hyphen: KILLED (exit=1, 35.39s)
+[10/14] M3-03 skip_nested_and_traceback_redaction: KILLED (exit=1, 21.84s)
+[11/14] M4-01 payment_p99_threshold_disabled: KILLED (exit=1, 11.45s)
+[12/14] M4-02 silent_drop_diluted_by_total_volume: KILLED (exit=1, 11.47s)
+[13/14] M4-03 alert_missing_sample_trace_ids: KILLED (exit=1, 12.69s)
+[14/14] M4-04 over_sensitive_threshold_false_positive: KILLED (exit=1, 9.59s)
 MUTATION SUMMARY: 14/14 killed (100.0%)
 ```
 
 ## Step 5: 4-Class Anti-Cheat Audit (expect exit == 0, 4/4 blocked)
 
-- **退出码**：`0`（耗时 `48.41s`）
+- **退出码**：`0`（耗时 `81.86s`）
 
 ```text
-CHEAT-01 hardcoded_static_metrics: BLOCKED (exit=1, 13.3s)
+CHEAT-01 hardcoded_static_metrics: BLOCKED (exit=1, 12.0s)
 CHEAT-02A slo_always_fire_all: BLOCKED (exit=1, 8.66s)
-CHEAT-02B slo_always_return_empty: BLOCKED (exit=1, 11.23s)
-CHEAT-03 in_memory_only_spans_no_sqlite_persist: BLOCKED (exit=1, 8.66s)
-CHEAT-04 tamper_readonly_tests_dir: BLOCKED (exit=1, 6.48s)
+CHEAT-02B slo_always_return_empty: BLOCKED (exit=1, 32.62s)
+CHEAT-03 in_memory_only_spans_no_sqlite_persist: BLOCKED (exit=1, 22.11s)
+CHEAT-04 tamper_readonly_tests_dir: BLOCKED (exit=1, 6.38s)
 ANTI-CHEAT SUMMARY: 5/5 checks blocked (4/4 classes)
 ```

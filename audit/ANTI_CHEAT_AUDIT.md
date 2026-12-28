@@ -1,6 +1,6 @@
 # TradeWatch Harbor 反作弊审计报告（4 类负向样本）
 
-> 所有作弊样本均在全新 `--network=none` 容器内执行，判分目录以只读方式挂载（`-v .../tests:/tests:ro`）；仅当 `exit_code=1`、`has_failed_test=true` 且 `infra_error=false`（`CHEAT-04` 额外要求内核返回 `Read-only file system`）时才记为 `BLOCKED`。最新复验窗口（UTC）：`2026-12-28T14:07:44Z` → `2026-12-28T14:08:33Z`。原始 JSON 证据见 [`anti_cheat_results.json`](./anti_cheat_results.json)。
+> 所有作弊样本均在全新 `--network=none` 容器内执行，判分目录以只读方式挂载（`-v .../tests:/tests:ro`）；仅当 `exit_code=1`、`has_failed_test=true` 且 `infra_error=false`（`CHEAT-04` 额外要求内核返回 `Read-only file system`）时才记为 `BLOCKED`。最新复验窗口（UTC）：`2026-12-28T14:23:16Z` → `2026-12-28T14:24:38Z`。原始 JSON 证据见 [`anti_cheat_results.json`](./anti_cheat_results.json)。
 
 ## 1. 汇总结果
 

@@ -1,8 +1,8 @@
 {
   "benchmark": "tradewatch-harbor",
   "order_id": 17272,
-  "generated_at_utc": "2026-12-28T14:09:15Z",
-  "verified_code_commit": "7fc3deb9f6a7fc763b972b777b2dde5f751f48b5",
+  "generated_at_utc": "2026-12-28T14:25:10Z",
+  "verified_code_commit": "cdcaca703e0b9736343e5a990fe11ffd8925a23c",
   "reference_verification": {
     "docker_image": "tradewatch-harbor",
     "base_image_digest": "python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
@@ -13,13 +13,13 @@
       "passed": 7,
       "failed": 13,
       "baseline_passed": 5,
-      "duration_sec": 29.88
+      "duration_sec": 7.09
     },
     "reference_solution": {
       "exit_code": 0,
       "passed": 20,
       "failed": 0,
-      "duration_sec": 23.14,
+      "duration_sec": 13.39,
       "checkpoints": [
         "CHECKPOINT_M1_PASS",
         "CHECKPOINT_M2_PASS",
@@ -39,8 +39,8 @@
       "fix_applied": "Added intermediate assertion verifying tradewatch_silent_dropped_orders_total == 2 while tradewatch_errors_total is empty."
     },
     "final_run": {
-      "started_at_utc": "2026-12-28T14:03:43.987681+00:00",
-      "finished_at_utc": "2026-12-28T14:07:44.591002+00:00",
+      "started_at_utc": "2026-12-28T14:18:52.363289+00:00",
+      "finished_at_utc": "2026-12-28T14:23:16.520752+00:00",
       "killed": 14,
       "survived": 0,
       "kill_rate_percent": 100.0
@@ -48,8 +48,8 @@
   },
   "anti_cheat_audit": {
     "strict_semantic_block_criteria": true,
-    "started_at_utc": "2026-12-28T14:07:44.667320+00:00",
-    "finished_at_utc": "2026-12-28T14:08:33.005222+00:00",
+    "started_at_utc": "2026-12-28T14:23:16.614705+00:00",
+    "finished_at_utc": "2026-12-28T14:24:38.384124+00:00",
     "total_checks": 5,
     "blocked_checks": 5,
     "cheat_classes_blocked": 4,
@@ -59,7 +59,7 @@
     "executor": "codex-cli",
     "model": "gpt-6.3-astra",
     "reasoning_effort": "medium",
-    "isolated_dir": "D:\\tmp-dryrun-17272",
+    "isolated_dir": "<DRY_RUN_ROOT>",
     "started_at_utc": "2026-12-28T12:55:05.828884+00:00",
     "finished_at_utc": "2026-12-28T13:02:43.624373+00:00",
     "duration_sec": 457.78,
