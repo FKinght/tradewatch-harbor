@@ -120,5 +120,148 @@
       "check_m4.py": "CHECKPOINT_M4_PASS"
     }
   },
-  "stderr_tail": "Reading additional input from stdin. Close stdin to start the turn.\n"
+  "stderr_tail": "Reading additional input from stdin. Close stdin to start the turn.\n",
+  "command_audit_log": [
+    {
+      "index": 1,
+      "exit_code": 127,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%type instruction.md%cmdcmdline:~0,1% %cmdcmdline:~0,1%dir /s /b app%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%cmd /d /c type instruction.md%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c dir /s /b app%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 3,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\*.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\*.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\alerting\\\\*.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 4,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\*.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\tests_baseline\\\\*.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 5,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%python --version%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\trace_ctx.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 6,
+      "exit_code": 112,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%py -3.11 --version%cmdcmdline:~0,1% %cmdcmdline:~0,1%python -m pytest --version%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 7,
+      "exit_code": 127,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%uv --version%cmdcmdline:~0,1% %cmdcmdline:~0,1%python3.11 --version%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c dir /a%cmdcmdline:~0,1% %cmdcmdline:~0,1%python -m pip --version%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 8,
+      "exit_code": 2,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 9,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\trace_ctx.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 10,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 11,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\runner.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 12,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\intake.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 13,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\payment.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 14,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\inventory.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 15,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\fulfillment.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 16,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 17,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\prom_metrics.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 18,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\__init__.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 19,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\alerting\\\\__init__.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 20,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\alerting\\\\slo_rules.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 21,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 22,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\observation.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\redacted_log.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c dir /a .verify%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c dir /s /b app%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 23,
+      "exit_code": 1,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 24,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe batch -- %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\telemetry\\\\trace_ctx.py%cmdcmdline:~0,1% %cmdcmdline:~0,1%cmd /d /c type app\\\\app\\\\pipeline\\\\fulfillment.py%cmdcmdline:~0,1%\""
+    },
+    {
+      "index": 25,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 26,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+    },
+    {
+      "index": 27,
+      "exit_code": 0,
+      "command": "\"<USER_HOME>\\\\AppData\\\\Local\\\\Programs\\\\PowerShell\\\\7\\\\pwsh.exe\" -NoProfile -Command '$target = (Resolve-Path -LiteralPath '\"'.verify').Path\nif (\"'$target -ne '\"'D:\\\\tmp-dryrun-17272\\\\.verify' -or (Get-Item -LiteralPath \"'$target -Force).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw '\"'Unexpected path' }\nRemove-Item -LiteralPath \"'$target -Force -Recurse -ErrorAction Stop'"
+    },
+    {
+      "index": 28,
+      "exit_code": 0,
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%cmd /d /c dir /a /s /b%cmdcmdline:~0,1%\""
+    }
+  ],
+  "event_stream_sha256": "da9bcf47b91fc42d9fc468ba4a709d365eb5f638e6347887e135f843ed35e3a9"
 }

@@ -1,6 +1,6 @@
 # TradeWatch 隔离目录真实强模型端到端试做报告
 
-> 本报告记录一次在完全隔离临时目录 `D:\tmp-dryrun-17272` 内真实执行的强模型试做全过程。该目录仅包含 `instruction.md` 与初始 v1 工程（**不含** `solution/`、`tests/`、`milestones/` 或 `audit/`）。原始结构化日志见 [`dry_run_log.json`](./dry_run_log.json)。
+> 本报告记录一次在完全隔离临时目录 `D:\tmp-dryrun-17272` 内真实执行的强模型试做全过程。该目录仅包含 `instruction.md` 与初始 v1 工程（**不含** `solution/`、`tests/`、`milestones/` 或 `audit/`）。脱敏后的完整 28 条命令审计清单、原始 JSONL 摘要哈希（`event_stream_sha256`）与结构化日志见 [`dry_run_log.json`](./dry_run_log.json)。
 
 ## 1. 运行元数据与隔离审计
 

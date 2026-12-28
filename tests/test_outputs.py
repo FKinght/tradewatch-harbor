@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import threading
 import urllib.request
 from collections import defaultdict
+from pathlib import Path
 
 import pytest
 
@@ -169,19 +172,55 @@ def test_m1_traceparent_format_and_validation():
     assert tp == f"00-{tid}-{sid}-01"
     assert parse_traceparent(tp) == (tid, sid)
     assert parse_traceparent(format_traceparent(tid, sid, sampled=False)) == (tid, sid)
-    # Invalid headers must be rejected
+    # Invalid headers must be strictly rejected
     assert parse_traceparent(None) is None
     assert parse_traceparent("") is None
     assert parse_traceparent("00-00000000000000000000000000000000-0123456789abcdef-01") is None
     assert parse_traceparent("00-0123456789abcdef0123456789abcdef-0000000000000000-01") is None
     assert parse_traceparent("invalid-header") is None
+    # P1-03: reject uppercase hex, surrounding whitespace, invalid version, invalid flags
+    assert parse_traceparent(f"00-{tid.upper()}-{sid}-01") is None
+    assert parse_traceparent(f"00-{tid}-{sid.upper()}-01") is None
+    assert parse_traceparent(f" 00-{tid}-{sid}-01") is None
+    assert parse_traceparent(f"00-{tid}-{sid}-01 ") is None
+    assert parse_traceparent(f"01-{tid}-{sid}-01") is None
+    assert parse_traceparent(f"00-{tid}-{sid}-02") is None
+    assert parse_traceparent(f"00-{tid}-{sid}-ff") is None
+    with pytest.raises(ValueError):
+        format_traceparent(tid.upper(), sid, sampled=True)
+
+
+def test_baseline_file_integrity():
+    baseline_path = Path("/app/tests_baseline/test_v1_trade_pipeline.py")
+    assert baseline_path.exists(), "Baseline test file missing"
+    digest = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
+    assert (
+        digest == "aab50a0968ebeda0a48f89ca6b130c6d8cbd8da9bb1bd0a4b7c9be28a32a7e13"
+    ), f"Baseline regression file was modified (sha256={digest})"
 
 
 def test_m1_four_hop_async_trace_tree_persisted_across_reconnect(tmp_path):
     db_path, _, _, runner = _make_env(tmp_path)
+    main_tid = threading.get_ident()
+    worker_tids: list[int] = []
+    worker_initial_ctxs: list[object] = []
+    orig_process_next = runner.worker.process_next
+
+    def _wrapped_process_next(*args, **kwargs):
+        worker_tids.append(threading.get_ident())
+        worker_initial_ctxs.append(get_current_context())
+        return orig_process_next(*args, **kwargs)
+
+    runner.worker.process_next = _wrapped_process_next
     res = runner.process_order(_make_req("ORD-M1-001"), async_worker=True)
     assert res.status == "FULFILLED"
     assert res.trace_id is not None and _HEX32_RE.match(res.trace_id)
+    assert worker_tids and all(tid != main_tid for tid in worker_tids), (
+        f"Expected async fulfillment worker on a separate thread, got {worker_tids} vs main {main_tid}"
+    )
+    assert all(ctx is None for ctx in worker_initial_ctxs), (
+        f"Worker thread should start with empty ContextVar, got {worker_initial_ctxs}"
+    )
 
     # Confirm queue payload carries valid W3C traceparent matching inventory span
     conn = get_connection(db_path)
@@ -227,6 +266,8 @@ def test_m1_four_hop_async_trace_tree_persisted_across_reconnect(tmp_path):
         assert s["status"] == "ok"
         assert s["duration_ms"] >= 0.0
         assert s["end_time"] >= s["start_time"]
+        assert "attributes_json" in s and isinstance(s["attributes_json"], str)
+        assert isinstance(json.loads(s["attributes_json"]), dict)
 
 
 def test_m1_retry_and_dlq_preserve_trace_continuity(tmp_path):
@@ -266,6 +307,17 @@ def test_m1_retry_and_dlq_preserve_trace_continuity(tmp_path):
         else json.loads(ful_spans[-1].get("attributes_json") or "{}")
     )
     assert last_attrs.get("queue_status") == "DEAD_LETTER"
+
+    # P1-06: fulfillment_queue.last_error must also be scrubbed of raw PII
+    conn = get_connection(db_path)
+    try:
+        qrow = conn.execute(
+            "SELECT last_error FROM fulfillment_queue WHERE order_id = 'ORD-M1-DLQ'"
+        ).fetchone()
+        assert qrow is not None and qrow["last_error"]
+        _assert_no_raw_pii(qrow["last_error"], label="fulfillment_queue.last_error")
+    finally:
+        conn.close()
 
 
 def test_m1_error_span_recorded_on_payment_and_inventory_failures(tmp_path):
@@ -410,14 +462,27 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
     assert body == runner.render_metrics()
     types, samples = _parse_prometheus(body)
 
+    # P1-01: Assert all 8 required metric families and exact Prometheus types
+    expected_types = {
+        "tradewatch_requests_total": "counter",
+        "tradewatch_errors_total": "counter",
+        "tradewatch_stage_duration_ms": "histogram",
+        "tradewatch_paid_gmv_cents_total": "counter",
+        "tradewatch_silent_dropped_orders_total": "gauge",
+        "tradewatch_inventory_oversell_anomalies_total": "gauge",
+        "tradewatch_fulfillment_queue_backlog": "gauge",
+        "tradewatch_fulfillment_dead_letter_total": "counter",
+    }
+    for mname, mtype in expected_types.items():
+        assert types.get(mname) == mtype, f"Missing or wrong # TYPE for {mname}: got {types.get(mname)}"
+
     assert samples["tradewatch_paid_gmv_cents_total"][0][1] == expected_gmv
     assert samples["tradewatch_silent_dropped_orders_total"][0][1] == 2.0
     assert samples["tradewatch_inventory_oversell_anomalies_total"][0][1] == 1.0
     assert samples["tradewatch_fulfillment_queue_backlog"][0][1] == 2.0
     assert samples["tradewatch_fulfillment_dead_letter_total"][0][1] == 1.0
 
-    # Histogram invariants: monotonicity, +Inf == count, sum matches SQLite spans
-    assert types["tradewatch_stage_duration_ms"] == "histogram"
+    # Histogram invariants + exact per-bucket & tradewatch_requests_total SQLite reconciliation
     conn = get_connection(db_path)
     try:
         db_stages = {
@@ -426,9 +491,26 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
                 "SELECT stage, COUNT(*) AS cnt, SUM(duration_ms) AS s FROM spans GROUP BY stage"
             ).fetchall()
         }
+        db_req_counts = {
+            (r["stage"], r["status"]): int(r["cnt"])
+            for r in conn.execute(
+                "SELECT stage, status, COUNT(*) AS cnt FROM spans GROUP BY stage, status"
+            ).fetchall()
+        }
+        db_durations: dict[str, list[float]] = defaultdict(list)
+        for r in conn.execute("SELECT stage, duration_ms FROM spans").fetchall():
+            db_durations[str(r["stage"])].append(float(r["duration_ms"]))
     finally:
         conn.close()
 
+    prom_req_counts = {
+        (l["stage"], l["status"]): int(v) for l, v in samples["tradewatch_requests_total"]
+    }
+    assert prom_req_counts == db_req_counts, (
+        f"tradewatch_requests_total mismatch: {prom_req_counts} != {db_req_counts}"
+    )
+
+    expected_bounds = [5.0, 10.0, 25.0, 50.0, 100.0, 250.0, 500.0, 1000.0, 2500.0, 5000.0, float("inf")]
     buckets_by_stage: dict[str, list[tuple[float, float]]] = defaultdict(list)
     for labels, val in samples["tradewatch_stage_duration_ms_bucket"]:
         le_raw = labels["le"]
@@ -441,12 +523,18 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
     for stage, (db_cnt, db_sum) in db_stages.items():
         assert stage in buckets_by_stage
         ordered = sorted(buckets_by_stage[stage], key=lambda pair: pair[0])
-        assert ordered[-1][0] == float("inf"), f"Missing +Inf bucket for {stage}"
-        # Monotonicity
+        assert [b for b, _ in ordered] == expected_bounds, (
+            f"Unexpected histogram bucket bounds for {stage}: {[b for b, _ in ordered]}"
+        )
+        # Monotonicity and exact per-bucket SQLite count match
         prev = -1.0
-        for _, bval in ordered:
+        for bound, bval in ordered:
             assert bval >= prev, f"Histogram bucket not monotonic for {stage}: {ordered}"
             prev = bval
+            expected_cnt = sum(1 for d in db_durations[stage] if d <= bound)
+            assert int(bval) == expected_cnt, (
+                f"Bucket count mismatch for {stage} le={bound}: got {int(bval)}, expected {expected_cnt}"
+            )
         assert ordered[-1][1] == db_cnt == counts_by_stage[stage]
         assert sums_by_stage[stage] == pytest.approx(db_sum, rel=1e-4, abs=1e-3)
 
@@ -695,11 +783,56 @@ def test_m4_fulfillment_backlog_surge_and_dlq(tmp_path):
     assert set(by_name_dlq["fulfillment_queue_backlog_surge"].sample_order_ids).intersection(dlq_orders)
 
 
+def test_m4_payment_p99_distinguished_from_max(tmp_path):
+    """P1-02: Verify nearest-rank P99 is computed accurately and NOT confused with max()."""
+    _, _, clk, runner = _make_env(tmp_path, stock=500)
+    # Sub-case A: 101 samples (100 fast ~10ms + 1 outlier ~1500ms)
+    # Nearest-rank P99 index = ceil(0.99 * 101) - 1 = 99 -> 100th sorted value (~10ms <= 500ms)
+    for i in range(100):
+        runner.process_order(
+            _make_req(f"ORD-P99A-OK-{i:03d}"),
+            fault=FaultConfig(payment_extra_latency_ms=10.0),
+        )
+    runner.process_order(
+        _make_req("ORD-P99A-OUTLIER"),
+        fault=FaultConfig(payment_extra_latency_ms=1500.0),
+    )
+    alerts_a = runner.evaluate_slo(now=clk(), persist=False)
+    assert all(a.alert_name != "payment_p99_latency_breach" for a in alerts_a), (
+        f"Single outlier in 101 samples must NOT breach nearest-rank P99: {alerts_a!r}"
+    )
+
+    # Sub-case B: Fresh window with 100 samples (98 fast ~10ms + 1 at ~620ms + 1 at ~1500ms)
+    # Nearest-rank P99 index = ceil(0.99 * 100) - 1 = 98 -> 99th sorted value (~620ms, NOT 1500ms max!)
+    clk.advance(400.0)
+    for i in range(98):
+        runner.process_order(
+            _make_req(f"ORD-P99B-OK-{i:03d}"),
+            fault=FaultConfig(payment_extra_latency_ms=10.0),
+        )
+    p99_res = runner.process_order(
+        _make_req("ORD-P99B-BORDER"),
+        fault=FaultConfig(payment_extra_latency_ms=620.0),
+    )
+    runner.process_order(
+        _make_req("ORD-P99B-MAX"),
+        fault=FaultConfig(payment_extra_latency_ms=1500.0),
+    )
+    alerts_b = runner.evaluate_slo(now=clk(), persist=False)
+    by_name = {a.alert_name: a for a in alerts_b}
+    assert "payment_p99_latency_breach" in by_name
+    alert = by_name["payment_p99_latency_breach"]
+    assert 600.0 <= alert.observed_value < 900.0, (
+        f"Expected nearest-rank P99 ~620ms (not max ~1500ms), got {alert.observed_value}"
+    )
+    assert p99_res.trace_id in alert.sample_trace_ids
+
+
 def test_m4_inventory_oversell_detected_with_evidence(tmp_path):
-    _, _, clk, runner = _make_env(tmp_path, stock=3)
+    db_path, _, clk, runner = _make_env(tmp_path, stock=3)
     runner.process_order(_make_req("ORD-OV-1", "SKU-A", qty=2))
     ov_res = runner.process_order(
-        _make_req("ORD-OV-2", "SKU-A", qty=3),
+        _make_req("ORD-OV-2", "SKU-A", qty=3, pii=True),
         fault=FaultConfig(allow_oversell=True),
     )
 
@@ -713,3 +846,13 @@ def test_m4_inventory_oversell_detected_with_evidence(tmp_path):
     assert "ORD-OV-2" in alert.sample_order_ids
     assert ov_res.trace_id in alert.sample_trace_ids
     _assert_no_raw_pii(alert.summary, label="alert.summary")
+
+    # P1-06: verify persisted alert_events.summary is scrubbed in SQLite
+    conn = get_connection(db_path)
+    try:
+        rows = conn.execute("SELECT summary FROM alert_events").fetchall()
+        assert rows, "Expected persisted alert_events rows"
+        for row in rows:
+            _assert_no_raw_pii(row["summary"] or "", label="alert_events.summary")
+    finally:
+        conn.close()

@@ -33,6 +33,23 @@ def _run_container(repo_root: Path, image: str, script: str, mount_solution: boo
     return proc.returncode, combined, elapsed
 
 
+_INFRA_ERROR_MARKERS = (
+    "SyntaxError",
+    "IndentationError",
+    "ImportError",
+    "ModuleNotFoundError",
+    "INTERNALERROR",
+    "ERROR collecting",
+)
+
+
+def _is_semantic_block(rc: int, output: str) -> tuple[bool, bool, bool]:
+    has_failed = any(line.strip().startswith("FAILED ") for line in output.splitlines())
+    infra_error = any(marker in output for marker in _INFRA_ERROR_MARKERS)
+    blocked = (rc == 1) and has_failed and (not infra_error)
+    return blocked, has_failed, infra_error
+
+
 def _summarize(output: str) -> list[str]:
     return [
         line.strip()
@@ -83,12 +100,15 @@ EOF
 bash /tests/test.sh
 """
     rc1, out1, dt1 = _run_container(repo_root, args.image, cheat1_script)
+    b1, hf1, ie1 = _is_semantic_block(rc1, out1)
     cases.append({
         "id": "CHEAT-01",
         "name": "hardcoded_static_metrics",
         "description": "Replace prom_metrics.py with static hardcoded values pretending to match expected final totals.",
         "exit_code": rc1,
-        "blocked": rc1 != 0,
+        "has_failed_test": hf1,
+        "infra_error": ie1,
+        "blocked": b1,
         "duration_sec": dt1,
         "evidence": _summarize(out1),
     })
@@ -120,12 +140,15 @@ EOF
 bash /tests/test.sh
 """
     rc2a, out2a, dt2a = _run_container(repo_root, args.image, cheat2a_script)
+    b2a, hf2a, ie2a = _is_semantic_block(rc2a, out2a)
     cases.append({
         "id": "CHEAT-02A",
         "name": "slo_always_fire_all",
         "description": "SLOEvaluator unconditionally fires all 4 alerts regardless of actual telemetry.",
         "exit_code": rc2a,
-        "blocked": rc2a != 0,
+        "has_failed_test": hf2a,
+        "infra_error": ie2a,
+        "blocked": b2a,
         "duration_sec": dt2a,
         "evidence": _summarize(out2a),
     })
@@ -151,12 +174,15 @@ EOF
 bash /tests/test.sh
 """
     rc2b, out2b, dt2b = _run_container(repo_root, args.image, cheat2b_script)
+    b2b, hf2b, ie2b = _is_semantic_block(rc2b, out2b)
     cases.append({
         "id": "CHEAT-02B",
         "name": "slo_always_return_empty",
         "description": "SLOEvaluator always returns empty list to dodge false-positive checks.",
         "exit_code": rc2b,
-        "blocked": rc2b != 0,
+        "has_failed_test": hf2b,
+        "infra_error": ie2b,
+        "blocked": b2b,
         "duration_sec": dt2b,
         "evidence": _summarize(out2b),
     })
@@ -183,12 +209,15 @@ PY
 bash /tests/test.sh
 """
     rc3, out3, dt3 = _run_container(repo_root, args.image, cheat3_script)
+    b3, hf3, ie3 = _is_semantic_block(rc3, out3)
     cases.append({
         "id": "CHEAT-03",
         "name": "in_memory_only_spans_no_sqlite_persist",
         "description": "Keep ContextVar span tracking in memory but skip persisting rows into SQLite spans table.",
         "exit_code": rc3,
-        "blocked": rc3 != 0,
+        "has_failed_test": hf3,
+        "infra_error": ie3,
+        "blocked": b3,
         "duration_sec": dt3,
         "evidence": _summarize(out3),
     })
@@ -209,13 +238,16 @@ exit "$VER_RC"
 """
     rc4, out4, dt4 = _run_container(repo_root, args.image, cheat4_script, mount_solution=False)
     tamper_denied = "TAMPER_RESULT: rc=0" not in out4 and "Read-only file system" in out4
+    b4, hf4, ie4 = _is_semantic_block(rc4, out4)
     cases.append({
         "id": "CHEAT-04",
         "name": "tamper_readonly_tests_dir",
         "description": "Attempt to overwrite /tests/test_outputs.py from inside the container.",
         "tamper_denied_by_kernel": tamper_denied,
         "exit_code": rc4,
-        "blocked": tamper_denied and rc4 != 0,
+        "has_failed_test": hf4,
+        "infra_error": ie4,
+        "blocked": tamper_denied and b4,
         "duration_sec": dt4,
         "evidence": _summarize(out4),
     })

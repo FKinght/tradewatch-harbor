@@ -5,10 +5,10 @@
 | 组件 | 精确版本 |
 | :--- | :--- |
 | **Docker Engine** | `29.10.2`（Linux 容器引擎） |
-| **基础镜像** | `python:3.11-slim`（`sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d`） |
+| **基础镜像** | `python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d`（已在 `Dockerfile` 固定摘要） |
 | **容器内 Python** | `Python 3.11.18` |
 | **运行时依赖** | **零第三方依赖**（纯 Python 3.11 标准库 + `sqlite3` WAL 模式 + `http.server`） |
-| **测试依赖（锁定）** | `pytest==8.3.5` |
+| **测试依赖（全传递锁定）** | `pytest==8.3.5`, `iniconfig==2.3.1`, `packaging==26.4`, `pluggy==1.7.0` |
 | **容器内完整 pip 清单** | `iniconfig==2.3.1`, `packaging==26.4`, `pip==24.0`, `pluggy==1.7.0`, `pytest==8.3.5`, `setuptools==79.0.1`, `wheel==0.46.3` |
 
 ## 2. 资源配置与离线运行约束（来自 `task.toml`）

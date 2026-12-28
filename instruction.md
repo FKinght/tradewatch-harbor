@@ -69,8 +69,8 @@ intake (下单入口) -> payment (支付回调) -> inventory (库存预占) -> f
 1. **ID 与 W3C `traceparent` 格式**
    - `trace_id`：32 位小写十六进制字符串（`[0-9a-f]{32}`），且不能全为 `0`。
    - `span_id`：16 位小写十六进制字符串（`[0-9a-f]{16}`），且不能全为 `0`。
-   - `format_traceparent(trace_id, span_id, sampled=True) -> str`：返回 `00-<32-hex-trace_id>-<16-hex-span_id>-<01|00>`。
-   - `parse_traceparent(header) -> Optional[tuple[str, str]]`：严格校验格式与非全零；合法返回 `(trace_id, span_id)`，非法或 `None` 返回 `None`。
+   - `format_traceparent(trace_id, span_id, sampled=True) -> str`：要求输入为合法**小写**十六进制且非全零，返回 `00-<32-hex-trace_id>-<16-hex-span_id>-<01|00>`。
+   - `parse_traceparent(header) -> Optional[tuple[str, str]]`：严格按 W3C 格式校验——仅接受无首尾空白、版本为 `00`、全小写十六进制、`trace_id`/`span_id` 均非全零、`flags` 仅为 `00` 或 `01`；任何非法输入（含大写、首尾空白、非 `00` 版本、`02`/`ff` flags、`None`）必须返回 `None`。
    - `get_current_context() -> Optional[dict[str, Optional[str]]]`：基于 `contextvars.ContextVar` 返回当前活跃 Span 上下文（含 `trace_id`, `span_id`, `parent_span_id`, `stage`, `order_id`），退出上下文后正确恢复。
 
 2. **`TraceManager(db_path, clock=None)`**

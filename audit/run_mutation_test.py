@@ -171,6 +171,17 @@ MUTANTS: list[dict[str, str]] = [
 ]
 
 
+_INFRA_ERROR_MARKERS = (
+    "SyntaxError",
+    "IndentationError",
+    "ImportError",
+    "ModuleNotFoundError",
+    "INTERNALERROR",
+    "ERROR collecting",
+    "Traceback (most recent call last):\n  File \"<string>\"",
+)
+
+
 def _run_mutant(repo_root: Path, image: str, mutant: dict[str, str]) -> dict[str, Any]:
     sol_dir = str((repo_root / "solution").resolve()).replace("\\", "/")
     tests_dir = str((repo_root / "tests").resolve()).replace("\\", "/")
@@ -205,7 +216,26 @@ print("MUTANT_PATCH_APPLIED:", {mutant["id"]!r})
     elapsed = round(time.monotonic() - t0, 2)
     combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
     patch_applied = f"MUTANT_PATCH_APPLIED: {mutant['id']}" in combined
-    killed = patch_applied and proc.returncode != 0
+    has_failed_test = any(line.strip().startswith("FAILED ") for line in combined.splitlines())
+    has_assertion_error = ("AssertionError" in combined) or ("Failed:" in combined)
+    infra_error = any(marker in combined for marker in _INFRA_ERROR_MARKERS)
+    killed = (
+        patch_applied
+        and proc.returncode == 1
+        and has_failed_test
+        and has_assertion_error
+        and not infra_error
+    )
+    if not patch_applied:
+        status = "PATCH_ERROR"
+    elif infra_error:
+        status = "INFRA_ERROR"
+    elif killed:
+        status = "KILLED"
+    elif proc.returncode == 0:
+        status = "SURVIVED"
+    else:
+        status = "NON_SEMANTIC_FAILURE"
     # Capture compact failure summary lines
     summary_lines = [
         line.strip()
@@ -222,8 +252,11 @@ print("MUTANT_PATCH_APPLIED:", {mutant["id"]!r})
         "description": mutant["description"],
         "file": mutant["file"],
         "patch_applied": patch_applied,
+        "has_failed_test": has_failed_test,
+        "has_assertion_error": has_assertion_error,
+        "infra_error": infra_error,
         "exit_code": proc.returncode,
-        "status": "KILLED" if killed else ("PATCH_ERROR" if not patch_applied else "SURVIVED"),
+        "status": status,
         "duration_sec": elapsed,
         "evidence": summary_lines[:10],
     }
