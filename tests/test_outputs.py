@@ -52,7 +52,7 @@ _HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 _HEX16_RE = re.compile(r"^[0-9a-f]{16}$")
 _ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 _PROM_LINE_RE = re.compile(r"^([a-zA-Z_:][a-zA-Z0-9_:]*)(?:\{([^}]*)\})?\s+([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)$")
-_PROM_LABEL_RE = re.compile(r'([a-zA-Z_][a-zA-Z0-9_]*)="((?:\\.|[^"\\])*)"')
+_PROM_LABEL_RE = re.compile(r'([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*"((?:\\.|[^"\\])*)"')
 
 
 class _FakeClock:
@@ -86,7 +86,9 @@ def _parse_prometheus(text: str) -> tuple[dict[str, str], dict[str, list[tuple[d
         labels: dict[str, str] = {}
         if label_str:
             for lm in _PROM_LABEL_RE.finditer(label_str):
-                labels[lm.group(1)] = lm.group(2).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+                key = lm.group(1)
+                assert key not in labels, f"Duplicate label name: {key} in {name}"
+                labels[key] = lm.group(2).replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
         samples[name].append((labels, float(val_str)))
     return types, samples
 
