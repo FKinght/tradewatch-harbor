@@ -36,8 +36,8 @@
       "fix_applied": "Added intermediate assertion verifying tradewatch_silent_dropped_orders_total == 2 while tradewatch_errors_total is empty."
     },
     "final_run": {
-      "started_at_utc": "2026-12-28T12:57:23.493703+00:00",
-      "finished_at_utc": "2026-12-28T12:59:12.005856+00:00",
+      "started_at_utc": "2026-12-28T13:06:23.087179+00:00",
+      "finished_at_utc": "2026-12-28T13:08:32.311435+00:00",
       "killed": 14,
       "survived": 0,
       "kill_rate_percent": 100.0
