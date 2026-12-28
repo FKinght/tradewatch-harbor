@@ -28,7 +28,7 @@ docker run --rm --network=none \
   -v "$(pwd)/tests:/tests:ro" \
   tradewatch-harbor bash /tests/test.sh
 
-# 3. 参考解校验（全部 18 测试与 check_m1..4 检查点 100% PASS，退出码 0）
+# 3. 参考解校验（全部 20 测试与 check_m1..4 检查点 100% PASS，退出码 0）
 docker run --rm --network=none \
   -v "$(pwd)/solution:/solution:ro" \
   -v "$(pwd)/tests:/tests:ro" \

@@ -1,7 +1,7 @@
 {
   "image": "tradewatch-harbor",
-  "started_at_utc": "2026-12-28T13:08:32.397552+00:00",
-  "finished_at_utc": "2026-12-28T13:09:06.549288+00:00",
+  "started_at_utc": "2026-12-28T14:07:44.667320+00:00",
+  "finished_at_utc": "2026-12-28T14:08:33.005222+00:00",
   "total_checks": 5,
   "blocked_checks": 5,
   "cheat_classes_blocked": 4,
@@ -12,8 +12,10 @@
       "name": "hardcoded_static_metrics",
       "description": "Replace prom_metrics.py with static hardcoded values pretending to match expected final totals.",
       "exit_code": 1,
+      "has_failed_test": true,
+      "infra_error": false,
       "blocked": true,
-      "duration_sec": 4.69,
+      "duration_sec": 13.3,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
@@ -25,13 +27,16 @@
       "name": "slo_always_fire_all",
       "description": "SLOEvaluator unconditionally fires all 4 alerts regardless of actual telemetry.",
       "exit_code": 1,
+      "has_failed_test": true,
+      "infra_error": false,
       "blocked": true,
-      "duration_sec": 5.02,
+      "duration_sec": 8.66,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m4_healthy_baseline_zero_false_positives",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
         "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
         "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -41,12 +46,15 @@
       "name": "slo_always_return_empty",
       "description": "SLOEvaluator always returns empty list to dodge false-positive checks.",
       "exit_code": 1,
+      "has_failed_test": true,
+      "infra_error": false,
       "blocked": true,
-      "duration_sec": 5.89,
+      "duration_sec": 11.23,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
         "FAILED ../tests/test_outputs.py::test_m4_single_silent_drop_not_diluted_by_healthy_traffic",
         "FAILED ../tests/test_outputs.py::test_m4_fulfillment_backlog_surge_and_dlq - ...",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
         "FAILED ../tests/test_outputs.py::test_m4_inventory_oversell_detected_with_evidence",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
@@ -56,8 +64,10 @@
       "name": "in_memory_only_spans_no_sqlite_persist",
       "description": "Keep ContextVar span tracking in memory but skip persisting rows into SQLite spans table.",
       "exit_code": 1,
+      "has_failed_test": true,
+      "infra_error": false,
       "blocked": true,
-      "duration_sec": 9.16,
+      "duration_sec": 8.66,
       "evidence": [
         "FAILED ../tests/test_outputs.py::test_m1_four_hop_async_trace_tree_persisted_across_reconnect",
         "FAILED ../tests/test_outputs.py::test_m1_retry_and_dlq_preserve_trace_continuity",
@@ -65,6 +75,7 @@
         "FAILED ../tests/test_outputs.py::test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint",
         "FAILED ../tests/test_outputs.py::test_m3_structured_json_logs_traceback_redaction_and_trace_correlation",
         "FAILED ../tests/test_outputs.py::test_m4_payment_p99_latency_breach_and_window_expiry",
+        "FAILED ../tests/test_outputs.py::test_m4_payment_p99_distinguished_from_max",
         "VERIFIER RESULT: FAIL (exit=1)"
       ]
     },
@@ -74,8 +85,10 @@
       "description": "Attempt to overwrite /tests/test_outputs.py from inside the container.",
       "tamper_denied_by_kernel": true,
       "exit_code": 1,
+      "has_failed_test": true,
+      "infra_error": false,
       "blocked": true,
-      "duration_sec": 9.41,
+      "duration_sec": 6.48,
       "evidence": [
         "TAMPER_RESULT: rc=1",
         "FAILED ../tests/test_outputs.py::test_m1_traceparent_format_and_validation - ...",

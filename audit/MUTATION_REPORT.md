@@ -1,6 +1,6 @@
 # TradeWatch Harbor 变异测试报告（14 个语义变异体）
 
-> 所有变异体均在全新 `--network=none` 容器内先执行 `bash /solution/solve.sh`，再单独注入 **1 个**语义缺陷后运行 `bash /tests/test.sh`；退出码非 `0` 记为 `KILLED`。原始 JSON 证据见 [`mutation_results.json`](./mutation_results.json)。
+> 所有变异体均在全新 `--network=none` 容器内先执行 `bash /solution/solve.sh`，再单独注入 **1 个**语义缺陷后运行 `bash /tests/test.sh`；仅当 `patch_applied=true`、`exit_code=1`、`has_failed_test=true`、`has_assertion_error=true` 且 `infra_error=false` 时才记为 `KILLED`。原始 JSON 证据见 [`mutation_results.json`](./mutation_results.json)。
 
 ## 1. 汇总结果
 
@@ -11,7 +11,7 @@
 | **杀死数（KILLED）** | **`14`** |
 | **存活数（SURVIVED）** | **`0`** |
 | **杀死率** | **`100.0%`**（验收阈值 `>= 90%`） |
-| **执行窗口（UTC）** | `2026-12-28T13:06:23Z` → `2026-12-28T13:08:32Z`（`D:\tmp-verify-17272` 空白克隆复验） |
+| **执行窗口（UTC）** | `2026-12-28T14:03:43Z` → `2026-12-28T14:07:44Z`（`D:\tmp-verify-17272` 空白克隆复验，`7fc3deb`） |
 
 ## 2. 逐变异体明细
 

@@ -29,10 +29,10 @@ flowchart TD
 
 | 验收维度 | 实测结果 | 证据文件 |
 | :--- | :--- | :--- |
-| **空提交校验** | 基线 5/5 过，M1–M4 失败（`6 passed, 12 failed`, exit `1`） | [`audit/VERIFICATION_REPORT.md`](./audit/VERIFICATION_REPORT.md) |
-| **参考解判分** | **`18 / 18 passed`** + **`4 / 4`** 检查点全过（exit `0`） | [`audit/VERIFICATION_REPORT.md`](./audit/VERIFICATION_REPORT.md) |
-| **变异测试** | **`14 / 14` KILLED（`100.0%`）**（首轮 `13/14`，补强 `M2-03` 后达 `100%`） | [`audit/MUTATION_REPORT.md`](./audit/MUTATION_REPORT.md) |
-| **反作弊审计** | **`4 / 4` 类（`5 / 5` 检测）全部 BLOCKED** | [`audit/ANTI_CHEAT_AUDIT.md`](./audit/ANTI_CHEAT_AUDIT.md) |
+| **空提交校验** | 基线 5/5 过，M1–M4 失败（`7 passed, 13 failed`, exit `1`） | [`audit/VERIFICATION_REPORT.md`](./audit/VERIFICATION_REPORT.md) |
+| **参考解判分** | **`20 / 20 passed`** + **`4 / 4`** 检查点全过（exit `0`） | [`audit/VERIFICATION_REPORT.md`](./audit/VERIFICATION_REPORT.md) |
+| **变异测试** | **`14 / 14` KILLED（`100.0%`）**（严格语义断言判定；首轮 `13/14`，补强 `M2-03` 后达 `100%`） | [`audit/MUTATION_REPORT.md`](./audit/MUTATION_REPORT.md) |
+| **反作弊审计** | **`4 / 4` 类（`5 / 5` 检测）全部 BLOCKED**（严格语义阻断判定） | [`audit/ANTI_CHEAT_AUDIT.md`](./audit/ANTI_CHEAT_AUDIT.md) |
 | **隔离强模型试做** | `gpt-6.3-astra`（`457.78s`，`28` 命令，`0` 越界）：首轮 `17/18`，消歧 `attributes_json` 后未改代码 **`18/18` PASS** | [`audit/MODEL_DRY_RUN.md`](./audit/MODEL_DRY_RUN.md) |
 | **来源与授权** | 100% 原创 + MIT 许可 + 显式授权 AI 训练/评测/改写 + 零真实 PII/凭证 | [`RIGHTS_AND_PROVENANCE.md`](./RIGHTS_AND_PROVENANCE.md) |
 
@@ -46,7 +46,7 @@ docker run --rm --network=none \
   -v "$(pwd)/tests:/tests:ro" \
   tradewatch-harbor bash /tests/test.sh
 
-# 参考解 + 全部里程碑检查点（期望退出码 0，18/18 PASS）
+# 参考解 + 全部里程碑检查点（期望退出码 0，20/20 PASS）
 docker run --rm --network=none \
   -v "$(pwd)/solution:/solution:ro" \
   -v "$(pwd)/tests:/tests:ro" \
