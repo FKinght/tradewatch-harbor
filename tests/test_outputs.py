@@ -183,11 +183,19 @@ def test_m1_traceparent_format_and_validation():
     assert parse_traceparent(f"00-{tid}-{sid.upper()}-01") is None
     assert parse_traceparent(f" 00-{tid}-{sid}-01") is None
     assert parse_traceparent(f"00-{tid}-{sid}-01 ") is None
+    assert parse_traceparent(f"00-{tid}-{sid}-01\n") is None
+    assert parse_traceparent(f"00-{tid}-{sid}-01\r\n") is None
     assert parse_traceparent(f"01-{tid}-{sid}-01") is None
     assert parse_traceparent(f"00-{tid}-{sid}-02") is None
     assert parse_traceparent(f"00-{tid}-{sid}-ff") is None
     with pytest.raises(ValueError):
         format_traceparent(tid.upper(), sid, sampled=True)
+    with pytest.raises(ValueError):
+        format_traceparent("0" * 32 + "\n", sid, sampled=True)
+    with pytest.raises(ValueError):
+        format_traceparent(tid + "\n", sid, sampled=True)
+    with pytest.raises(ValueError):
+        format_traceparent(tid, sid + "\n", sampled=True)
 
 
 def test_baseline_file_integrity():
@@ -503,9 +511,11 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
     finally:
         conn.close()
 
-    prom_req_counts = {
-        (l["stage"], l["status"]): int(v) for l, v in samples["tradewatch_requests_total"]
-    }
+    prom_req_counts: dict[tuple[str, str], float] = {}
+    for l, v in samples["tradewatch_requests_total"]:
+        key = (l["stage"], l["status"])
+        assert key not in prom_req_counts, f"Duplicate tradewatch_requests_total label set: {key}"
+        prom_req_counts[key] = v
     assert prom_req_counts == db_req_counts, (
         f"tradewatch_requests_total mismatch: {prom_req_counts} != {db_req_counts}"
     )
@@ -517,8 +527,16 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
         le_num = float("inf") if le_raw == "+Inf" else float(le_raw)
         buckets_by_stage[labels["stage"]].append((le_num, val))
 
-    counts_by_stage = {labels["stage"]: val for labels, val in samples["tradewatch_stage_duration_ms_count"]}
-    sums_by_stage = {labels["stage"]: val for labels, val in samples["tradewatch_stage_duration_ms_sum"]}
+    counts_by_stage: dict[str, float] = {}
+    for labels, val in samples["tradewatch_stage_duration_ms_count"]:
+        st = labels["stage"]
+        assert st not in counts_by_stage, f"Duplicate histogram _count for stage={st}"
+        counts_by_stage[st] = val
+    sums_by_stage: dict[str, float] = {}
+    for labels, val in samples["tradewatch_stage_duration_ms_sum"]:
+        st = labels["stage"]
+        assert st not in sums_by_stage, f"Duplicate histogram _sum for stage={st}"
+        sums_by_stage[st] = val
 
     for stage, (db_cnt, db_sum) in db_stages.items():
         assert stage in buckets_by_stage
@@ -526,14 +544,14 @@ def test_m2_prometheus_metrics_dynamic_reconciliation_and_http_endpoint(tmp_path
         assert [b for b, _ in ordered] == expected_bounds, (
             f"Unexpected histogram bucket bounds for {stage}: {[b for b, _ in ordered]}"
         )
-        # Monotonicity and exact per-bucket SQLite count match
+        # Monotonicity and exact per-bucket SQLite count match (no int() truncation!)
         prev = -1.0
         for bound, bval in ordered:
             assert bval >= prev, f"Histogram bucket not monotonic for {stage}: {ordered}"
             prev = bval
             expected_cnt = sum(1 for d in db_durations[stage] if d <= bound)
-            assert int(bval) == expected_cnt, (
-                f"Bucket count mismatch for {stage} le={bound}: got {int(bval)}, expected {expected_cnt}"
+            assert bval == expected_cnt, (
+                f"Bucket count mismatch for {stage} le={bound}: got {bval}, expected {expected_cnt}"
             )
         assert ordered[-1][1] == db_cnt == counts_by_stage[stage]
         assert sums_by_stage[stage] == pytest.approx(db_sum, rel=1e-4, abs=1e-3)

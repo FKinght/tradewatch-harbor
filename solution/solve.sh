@@ -275,9 +275,9 @@ from typing import Any, Callable, Iterator, Optional
 from app.db import get_connection
 from app.telemetry.redacted_log import redact_payload, redact_text
 
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
-_SPAN_ID_RE = re.compile(r"^[0-9a-f]{16}$")
-_TRACEPARENT_RE = re.compile(r"^00-([0-9a-f]{32})-([0-9a-f]{16})-(00|01)$")
+_TRACE_ID_RE = re.compile(r"\A[0-9a-f]{32}\Z")
+_SPAN_ID_RE = re.compile(r"\A[0-9a-f]{16}\Z")
+_TRACEPARENT_RE = re.compile(r"\A00-([0-9a-f]{32})-([0-9a-f]{16})-(00|01)\Z")
 
 _CURRENT_CTX: ContextVar[Optional[dict[str, Optional[str]]]] = ContextVar(
     "tradewatch_trace_context", default=None
@@ -294,9 +294,9 @@ def new_span_id() -> str:
 
 def format_traceparent(trace_id: str, span_id: str, sampled: bool = True) -> str:
     """Format a valid W3C traceparent header (strict lowercase hex, non-zero)."""
-    if not isinstance(trace_id, str) or not _TRACE_ID_RE.match(trace_id) or trace_id == "0" * 32:
+    if not isinstance(trace_id, str) or not _TRACE_ID_RE.fullmatch(trace_id) or trace_id == "0" * 32:
         raise ValueError(f"invalid trace_id: {trace_id!r}")
-    if not isinstance(span_id, str) or not _SPAN_ID_RE.match(span_id) or span_id == "0" * 16:
+    if not isinstance(span_id, str) or not _SPAN_ID_RE.fullmatch(span_id) or span_id == "0" * 16:
         raise ValueError(f"invalid span_id: {span_id!r}")
     flags = "01" if sampled else "00"
     return f"00-{trace_id}-{span_id}-{flags}"
@@ -306,7 +306,7 @@ def parse_traceparent(header: Optional[str]) -> Optional[tuple[str, str]]:
     """Strictly parse and validate a W3C traceparent header into (trace_id, span_id)."""
     if not header or not isinstance(header, str):
         return None
-    m = _TRACEPARENT_RE.match(header)
+    m = _TRACEPARENT_RE.fullmatch(header)
     if not m:
         return None
     trace_id, span_id = m.group(1), m.group(2)

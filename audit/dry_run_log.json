@@ -160,7 +160,7 @@
     {
       "index": 8,
       "exit_code": 2,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest --version%cmdcmdline:~0,1%\""
     },
     {
       "index": 9,
@@ -170,7 +170,7 @@
     {
       "index": 10,
       "exit_code": 0,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest --version%cmdcmdline:~0,1%\""
     },
     {
       "index": 11,
@@ -200,7 +200,7 @@
     {
       "index": 16,
       "exit_code": 0,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --offline --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest -v app/tests_baseline%cmdcmdline:~0,1%\""
     },
     {
       "index": 17,
@@ -225,7 +225,7 @@
     {
       "index": 21,
       "exit_code": 0,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --offline --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest -v .verify/test_watch.py --tb=short%cmdcmdline:~0,1%\""
     },
     {
       "index": 22,
@@ -235,7 +235,7 @@
     {
       "index": 23,
       "exit_code": 1,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --offline --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest -v .verify/test_edges.py --tb=short%cmdcmdline:~0,1%\""
     },
     {
       "index": 24,
@@ -245,17 +245,17 @@
     {
       "index": 25,
       "exit_code": 0,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --offline --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest -v app/tests_baseline%cmdcmdline:~0,1%\""
     },
     {
       "index": 26,
       "exit_code": 0,
-      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=D:\\\\tmp-dryrun-17272\\\\.verify&set TEMP=D:\\\\tmp-dryrun-17272\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --"
+      "command": "\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\" /c \"set UV_CACHE_DIR=.verify\\\\cache&set UV_PYTHON_INSTALL_DIR=.verify\\\\python&set UV_PYTHON_BIN_DIR=.verify\\\\bin&set TMP=<DRY_RUN_ROOT>\\\\.verify&set TEMP=<DRY_RUN_ROOT>\\\\.verify&set PYTHONDONTWRITEBYTECODE=1&set PYTEST_ADDOPTS=-p no:cacheprovider&set PYTHONPATH=app&<USER_HOME>\\\\AppData\\\\Local\\\\fastsh\\\\fastsh.exe run --quiet -- %cmdcmdline:~0,1%uv run --offline --no-config --no-project --isolated --python 3.11 --with pytest python -m pytest -v .verify/test_watch.py .verify/test_edges.py --tb=short%cmdcmdline:~0,1%\""
     },
     {
       "index": 27,
       "exit_code": 0,
-      "command": "\"<USER_HOME>\\\\AppData\\\\Local\\\\Programs\\\\PowerShell\\\\7\\\\pwsh.exe\" -NoProfile -Command '$target = (Resolve-Path -LiteralPath '\"'.verify').Path\nif (\"'$target -ne '\"'D:\\\\tmp-dryrun-17272\\\\.verify' -or (Get-Item -LiteralPath \"'$target -Force).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw '\"'Unexpected path' }\nRemove-Item -LiteralPath \"'$target -Force -Recurse -ErrorAction Stop'"
+      "command": "\"<USER_HOME>\\\\AppData\\\\Local\\\\Programs\\\\PowerShell\\\\7\\\\pwsh.exe\" -NoProfile -Command '$target = (Resolve-Path -LiteralPath '\"'.verify').Path\nif (\"'$target -ne '\"'<DRY_RUN_ROOT>\\\\.verify' -or (Get-Item -LiteralPath \"'$target -Force).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw '\"'Unexpected path' }\nRemove-Item -LiteralPath \"'$target -Force -Recurse -ErrorAction Stop'"
     },
     {
       "index": 28,
